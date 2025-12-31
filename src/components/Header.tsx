@@ -3,18 +3,29 @@ import AspireLogoIcon from './AspireLogoIcon';
 
 export default function Header() {
   return (
-    <header style={{ backgroundColor: '#ffffff', borderBottom: '1px solid #e5e7eb', boxShadow: '0 1px 2px rgba(0,0,0,0.05)', position: 'sticky', top: 0, zIndex: 50 }}>
-      <div style={{ maxWidth: '80rem', margin: '0 auto', padding: '1rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+    <header className="header-fluid"
+      style={{
+        background: 'linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(249,250,251,0.95) 100%)',
+        borderBottom: '1px solid rgba(15,23,42,0.06)',
+        boxShadow: '0 6px 30px rgba(16,24,40,0.06)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 50,
+        backdropFilter: 'saturate(120%) blur(6px)'
+      }}
+    >
+      <div className="header-fluid-overlay" aria-hidden="true" />
+      <div className="header-content" style={{ maxWidth: '80rem', margin: '0 auto', padding: '2.25rem 1.5rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         {/* Logo and Brand */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div style={{ flexShrink: 0, width: '40px', height: '40px', background: 'linear-gradient(to bottom right, #2563eb, #1d4ed8)', borderRadius: '0.5rem', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+          <div style={{ flexShrink: 0, width: '64px', height: '64px', background: 'linear-gradient(135deg,#2563eb,#1e40af)', borderRadius: '0.75rem', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 18px rgba(30,64,175,0.18)' }}>
             <AspireLogoIcon />
           </div>
           <div>
-            <h1 style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1e40af', margin: 0 }}>
+            <h1 style={{ fontSize: '2rem', fontWeight: '700', color: '#1e40af', margin: 0, lineHeight: 0.92, marginBottom: '0px' }}>
               Aspire
             </h1>
-            <p style={{ fontSize: '0.75rem', color: '#6b7280', fontWeight: '500', margin: 0 }}>Fitness Tracker</p>
+            <p style={{ fontSize: '0.875rem', color: '#6b7280', fontWeight: '500', margin: 0 }}>Fitness Tracker</p>
           </div>
         </div>
 

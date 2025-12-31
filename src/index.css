@@ -24,6 +24,69 @@ body {
   min-height: 100vh;
 }
 
+/* Professional page background */
+body {
+  background: radial-gradient(1200px 600px at 10% 10%, rgba(99,102,241,0.06), transparent 8%), radial-gradient(1000px 500px at 90% 90%, rgba(14,165,233,0.04), transparent 10%), linear-gradient(180deg, #f8fafc 0%, #eef2f7 50%, #f1f5f9 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+}
+
+/* Subtle page vignette for depth */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 60% at 50% 80%, rgba(2,6,23,0.02), transparent 50%);
+}
+
+/* Animated fluid blobs and subtle gradient shift */
+body::before {
+  content: '';
+  position: fixed;
+  inset: -12% -24% auto auto;
+  width: 70vw;
+  height: 70vh;
+  background: radial-gradient(circle at 18% 25%, rgba(96,165,250,0.14), transparent 24%), radial-gradient(circle at 78% 78%, rgba(191,219,254,0.08), transparent 22%), radial-gradient(circle at 50% 50%, rgba(59,130,246,0.06), transparent 30%);
+  filter: blur(96px) saturate(125%);
+  opacity: 0.9;
+  pointer-events: none;
+  z-index: -3;
+  animation: blobMove 18s ease-in-out infinite alternate;
+}
+
+@keyframes blobMove {
+  0% { transform: translate3d(0,0,0) scale(1); }
+  33% { transform: translate3d(-4vw, 2vh, 0) scale(1.03); }
+  66% { transform: translate3d(4vw, -2vh, 0) scale(0.98); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Header overlay to add subtle animated sheen */
+.header-fluid-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(90deg, rgba(96,165,250,0.08) 0%, rgba(191,219,254,0.05) 50%, rgba(59,130,246,0.06) 100%);
+  background-size: 300% 300%;
+  opacity: 0.98;
+  mix-blend-mode: normal;
+  animation: gradientShift 14s ease-in-out infinite;
+}
+
+/* Ensure header content sits above overlay */
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
 #root {
   width: 100%;
   height: 100%;
